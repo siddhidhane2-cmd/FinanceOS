@@ -1,0 +1,15 @@
+# Backend
+target/
+*.log
+*.class
+
+# Frontend
+node_modules/
+build/
+
+# IntelliJ
+.idea/
+*.iml
+
+# OS
+.DS_Store

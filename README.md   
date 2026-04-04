@@ -1,0 +1,201 @@
+# 💼 Finance Data Processing & Access Control System
+
+A secure, scalable **full-stack financial dashboard system** with enterprise-grade access control and advanced analytics.
+
+This project demonstrates:
+
+* Role-Based Access Control (RBAC)
+* Secure JWT authentication
+* Database-level aggregations
+* Clean architecture (Controller → Service → Repository)
+* Modern React-based analytical UI
+
+---
+
+## 🚀 Key Highlights
+
+* 🔐 **Enterprise-grade RBAC** (Viewer, Analyst, Admin)
+* 📊 **Advanced financial analytics & insights**
+* ⚡ **Optimized database queries with indexing**
+* 🧠 **Scalable backend architecture**
+* 🎯 **Production-ready authentication system (JWT)**
+
+---
+
+## 🏗️ Tech Stack
+
+### Backend
+
+* Java 17
+* Spring Boot 3
+* Spring Security (Stateless JWT Authentication)
+* Spring Data JPA (Hibernate)
+* MySQL 8
+
+### Frontend
+
+* React.js (Hooks)
+* Ant Design (Enterprise UI Components)
+* Recharts (Data Visualization)
+* Framer Motion (Micro-interactions)
+
+---
+
+## 🛡️ Access Control Matrix (RBAC)
+
+Access is strictly enforced at the **Spring Security FilterChain level**, ensuring endpoints are protected regardless of frontend behavior.
+
+| Feature / Endpoint               | Viewer | Analyst | Admin |
+| -------------------------------- | ------ | ------- | ----- |
+| View Basic Dashboard Summary     | ✅      | ✅       | ✅     |
+| View 6-Month Trends & Benchmarks | ❌      | ✅       | ✅     |
+| View AI Prediction Insights      | ❌      | ✅       | ✅     |
+| View / Filter Records            | ✅      | ✅       | ✅     |
+| Create / Update / Delete Records | ❌      | ❌       | ✅     |
+| Manage Users                     | ❌      | ❌       | ✅     |
+
+---
+
+## 🔌 API Documentation
+
+### 🔐 Authentication
+
+* `POST /api/auth/register` → Register new user (Default: VIEWER)
+* `POST /api/auth/login` → Authenticate & receive JWT
+
+---
+
+### 📊 Dashboard (Aggregations)
+
+* `GET /api/dashboard/summary`
+  → Total income, expenses, net balance, recent activity
+
+* `GET /api/dashboard/insights`
+  → Advanced analytics (**Analyst/Admin only**)
+
+---
+
+### 📁 Records (CRUD & Filtering)
+
+* `GET /api/records?type=INCOME&category=Salary&startDate=2023-01-01`
+  → Fetch filtered & paginated records
+
+* `POST /api/records`
+  → Create record (**Admin only**)
+
+* `DELETE /api/records/{id}`
+  → Delete record (**Admin only**)
+
+---
+
+## 🗄️ Database Schema
+
+### Users Table
+
+```sql
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('VIEWER', 'ANALYST', 'ADMIN') NOT NULL,
+    active BOOLEAN DEFAULT TRUE
+);
+```
+
+### Financial Records Table
+
+```sql
+CREATE TABLE financial_records (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    amount DECIMAL(19, 4) NOT NULL,
+    type ENUM('INCOME', 'EXPENSE') NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    date DATE NOT NULL,
+    description VARCHAR(255),
+    INDEX idx_record_type (type),
+    INDEX idx_record_date (date),
+    INDEX idx_record_category (category)
+);
+```
+
+---
+
+## ⚙️ Local Setup & Installation
+
+### 📌 Prerequisites
+
+* Java 17+
+* Node.js 16+
+* MySQL running locally
+
+---
+
+### 1️⃣ Database Setup
+
+```sql
+CREATE DATABASE finance_dashboard;
+USE finance_dashboard;
+```
+
+👉 Then create tables using the schema above.
+
+#### Bootstrap Admin User
+
+```sql
+INSERT INTO users (username, password, role, active)
+VALUES ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ADMIN', TRUE);
+```
+
+---
+
+### 2️⃣ Backend Setup
+
+```bash
+cd finance-backend
+```
+
+* Update `src/main/resources/application.properties` with MySQL credentials
+
+```bash
+mvn spring-boot:run
+```
+
+👉 Backend runs on:
+`http://localhost:8080`
+
+---
+
+### 3️⃣ Frontend Setup
+
+```bash
+cd finance-frontend
+npm install
+npm start
+```
+
+👉 Frontend runs on:
+`http://localhost:3000`
+
+---
+
+## 🔑 Default Credentials
+
+| Role   | Username        | Password |
+| ------ | --------------- | -------- |
+| Admin  | admin           | admin123 |
+| Viewer | Register via UI | -        |
+
+---
+
+## 🧠 Architecture Overview
+
+```
+Controller → Service → Repository → Database
+```
+
+* Controllers handle HTTP requests
+* Services contain business logic
+* Repositories interact with DB
+* Spring Security enforces RBAC
+
+---
