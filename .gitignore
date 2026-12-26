@@ -6,10 +6,21 @@ target/
 # Frontend
 node_modules/
 build/
+dist/
 
-# IntelliJ
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
 .idea/
 *.iml
+.vscode/
+
+# Python
+venv/
+__pycache__/
 
 # OS
 .DS_Store
